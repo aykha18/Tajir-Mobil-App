@@ -6,22 +6,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // Async thunks
 export const loginUser = createAsyncThunk(
   'auth/login',
-  async (credentials: { username: string; password: string }, { rejectWithValue }) => {
+  async (credentials: { email: string; password: string }, { rejectWithValue }) => {
     try {
-      // TODO: Replace with actual API call
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(credentials),
-      });
+      const response = await apiService.login(credentials);
 
-      if (!response.ok) {
-        throw new Error('Login failed');
+      if (!response.success) {
+        throw new Error(response.error || 'Login failed');
       }
 
-      const data = await response.json();
+      const data = response.data;
       
       // Store tokens securely
       await AsyncStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, data.token);

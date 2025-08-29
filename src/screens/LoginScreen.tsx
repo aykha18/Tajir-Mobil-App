@@ -19,7 +19,7 @@ import { loginUser } from '../store/slices/authSlice';
 import { lightTheme, gradients, shadows } from '../constants/theme';
 
 const LoginScreen: React.FC = () => {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isBiometricAvailable, setIsBiometricAvailable] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -58,7 +58,7 @@ const LoginScreen: React.FC = () => {
     }
 
     try {
-      await dispatch(loginUser({ username: username.trim(), password }));
+      await dispatch(loginUser({ email: email.trim(), password }));
     } catch (error) {
       console.log('Login error:', error);
     }
@@ -82,7 +82,7 @@ const LoginScreen: React.FC = () => {
   };
 
   const handleDemoLogin = () => {
-    setUsername('demo');
+    setEmail('demo@tajir.com');
     setPassword('demo123');
     handleLogin();
   };
@@ -108,12 +108,13 @@ const LoginScreen: React.FC = () => {
                 <Text style={styles.inputLabel}>Username</Text>
                 <TextInput
                   style={styles.input}
-                  value={username}
-                  onChangeText={setUsername}
-                  placeholder="Enter your username"
+                  value={email}
+                  onChangeText={setEmail}
+                  placeholder="Enter your email"
                   placeholderTextColor={lightTheme.colors.textSecondary}
                   autoCapitalize="none"
                   autoCorrect={false}
+                  keyboardType="email-address"
                 />
               </View>
 

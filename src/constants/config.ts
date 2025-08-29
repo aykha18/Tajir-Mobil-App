@@ -1,11 +1,11 @@
 // App Configuration Constants
 
 export const API_CONFIG = {
-  // Replace with your actual backend URL
-  BASE_URL: 'https://your-tajir-backend.com/api',
+  BASE_URL: 'http://localhost:5000/api',
   TIMEOUT: 30000,
   RETRY_ATTEMPTS: 3,
   RETRY_DELAY: 1000,
+  DATABASE_URL: 'postgresql://postgres:SrOOzrgZLlfdlWAfnqTWiWdvClajCDBd@hopper.proxy.rlwy.net:46337/tajir_pos',
 };
 
 export const APP_CONFIG = {

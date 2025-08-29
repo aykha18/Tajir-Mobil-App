@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { Product, SearchFilters, PaginatedResponse } from '../../types';
+import { apiService } from '../../services/api';
 
 interface ProductsState {
   products: Product[];
@@ -40,21 +41,13 @@ export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
   async (filters: SearchFilters = {}, { rejectWithValue }) => {
     try {
-      // TODO: Replace with actual API call
-      const queryParams = new URLSearchParams();
-      Object.entries(filters).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-          queryParams.append(key, value.toString());
-        }
-      });
-
-      const response = await fetch(`/api/products?${queryParams}`);
-      if (!response.ok) {
-        throw new Error('Failed to fetch products');
+      const response = await apiService.getProducts(filters);
+      
+      if (!response.success) {
+        throw new Error(response.error || 'Failed to fetch products');
       }
-
-      const data: PaginatedResponse<Product> = await response.json();
-      return data;
+      
+      return response.data;
     } catch (error) {
       return rejectWithValue(error instanceof Error ? error.message : 'Failed to fetch products');
     }
